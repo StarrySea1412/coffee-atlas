@@ -1,0 +1,11 @@
+node_modules/
+/desktop-*.png
+/mobile-*.png
+/fallback-*.png
+/compact-*.png
+/landscape-*.png
+/urlresults.json
+*.log
+.DS_Store
+Thumbs.db
+.env*

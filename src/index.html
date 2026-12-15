@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coffee Atlas 3.1 · 咖啡数字博物馆</title>
+    <meta
+      name="description"
+      content="从咖啡果到杯中风味。走进八座展馆，拆开一台 3D 滚筒烘焙机，观察生豆分子、萃取水路和十八世纪的咖啡壶。"
+    />
+    <meta name="theme-color" content="#234d40" />
+    <meta property="og:title" content="Coffee Atlas · 一颗咖啡豆的风味之旅" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta
+      property="og:description"
+      content="八座可以动手探索的展馆，从果实、烘焙、萃取到一张十八世纪的咖啡桌。"
+    />
+    <meta
+      property="og:image"
+      content="https://starrysea1412.github.io/coffee-atlas/preview.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23234d40'/%3E%3Cg transform='rotate(35 20 20)'%3E%3Cellipse cx='20' cy='20' rx='9' ry='15' fill='%23f7f4ea'/%3E%3Cpath d='M20 4C10 18 31 22 20 36' stroke='%23234d40' fill='none' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap">
+        <a href="#top" class="logo"
+          ><svg
+            width="40"
+            height="40"
+            viewBox="0 0 42 42"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="21" cy="21" r="19" />
+            <g transform="rotate(35,21,21)">
+              <ellipse cx="21" cy="21" rx="9" ry="14" fill="currentColor" />
+              <path
+                d="M21 6C10 18 32 22 21 36"
+                stroke="#f7f3e9"
+                stroke-width="2.3"
+              />
+            </g>
+            <path d="M7 19v4m28-4v4" /></svg
+          >咖啡博物馆</a
+        >
+        <nav></nav>
+        <button id="menu">展馆导览　☰</button
+        ><button id="sound" aria-label="烘焙音效">
+          <svg
+            width="22"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.6"
+          >
+            <path d="M2 8v4m4-8v12m5-14v16m5-13v10m4-7v4" /></svg
+          ><span>音效关</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div class="intro">
+          <div class="eyebrow">COFFEE ATLAS　 /　 数字特展</div>
+          <h1>一颗咖啡豆<br />的风味之旅</h1>
+          <em>From Cherry to Cup</em>
+          <p>
+            沿着八座展馆，从一粒种子出发。<br />拆开机器，再看一看十八世纪的咖啡桌。
+          </p>
+          <div class="entries">
+            <a class="cta" href="#ch1">开始参观 <b>↓</b></a
+            ><a class="archiveLink" href="#culture">看馆藏版画 ↓</a>
+          </div>
+        </div>
+        <div class="heroFig">
+          <div class="slot" id="home"></div>
+          <div class="under">
+            <span>FIG. 04　/　半热风滚筒式烘焙机</span
+            ><span class="live">运转中</span>
+          </div>
+        </div>
+      </div>
+      <div id="rig">
+        <div class="orbit"></div>
+        <div id="stage"></div>
+        <div class="tools">
+          <button id="minus" title="缩小">−</button
+          ><button id="plus" title="放大">＋</button
+          ><button id="reset" title="复原视角">⟲</button>
+        </div>
+        <div class="hint">↔　拖动旋转　·　点击部件</div>
+        <button id="explode">
+          <svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
+          ><span>拆解结构</span>
+        </button>
+        <div id="popup" hidden></div>
+      </div>
+      <aside id="guide" aria-label="常设展览导览"></aside>
+      <section id="ch1">
+        <div class="heading"></div>
+        <div id="fruit">
+          <figure class="cross">
+            <svg
+              viewBox="30 4 240 202"
+              role="img"
+              aria-label="咖啡果纵剖，显示两粒相对的种子"
+            >
+              <image id="slice" width="300" height="200" />
+              <g id="pin"></g>
+            </svg>
+            <figcaption>果实纵剖 · 位置示意</figcaption>
+          </figure>
+          <figure class="isolated">
+            <img id="piece" alt="" />
+            <figcaption id="texture"></figcaption>
+          </figure>
+          <article aria-live="polite">
+            <div class="eyebrow" id="latin"></div>
+            <h3 id="partName"></h3>
+            <p id="layerInfo"></p>
+          </article>
+        </div>
+        <div id="layers" aria-label="选择果实结构"></div>
+        <label class="dissect"
+          >果皮外侧<input
+            id="peel"
+            type="range"
+            value="60"
+            min="0"
+            max="100"
+            step="20"
+            aria-label="由外到内逐层观察"
+          />咖啡种子</label
+        >
+        <div class="botanyNote">
+          <img id="branch" alt="咖啡果枝" />
+          <p>
+            一颗咖啡果通常有两粒种子，平面相对。红色外皮和果肉包着整颗果实，而每粒种子都有自己的羊皮层和银皮。图中把不同组织分开放大，方便比较质地，厚度不按比例。品种、生长环境和成熟度也会影响种子里的风味前体。
+          </p>
+        </div>
+        <div id="species"></div>
+      </section>
+      <section id="ch2">
+        <div class="heading"></div>
+        <div id="chem" class="tabs" aria-label="选择成分"></div>
+        <div class="split chemical">
+          <article>
+            <div id="molecule">
+              <svg
+                id="ballstick"
+                viewBox="-250 -163 500 326"
+                tabindex="0"
+                role="img"
+              ></svg>
+              <div id="molControls">
+                <button id="spinMol" aria-pressed="false">自动旋转</button
+                ><button id="centerMol">复位</button>
+              </div>
+            </div>
+            <div id="elements"></div>
+            <small class="molHint"
+              >拖动模型或使用方向键旋转 · 选择元素可高亮</small
+            >
+          </article>
+          <article aria-live="polite">
+            <div id="molTag" class="eyebrow"></div>
+            <h3 id="substance"></h3>
+            <p id="shapeInfo"></p>
+            <p id="chemInfo"></p>
+            <small id="molLink"></small>
+          </article>
+        </div>
+        <div class="split tissue">
+          <article>
+            <div id="micro">
+              <img id="raw" alt="生咖啡豆与纵沟" /><svg
+                viewBox="0 0 500 280"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="147"
+                  cy="89"
+                  r="16"
+                  fill="none"
+                  stroke="#f8f2db"
+                  stroke-width="4"
+                />
+                <circle
+                  cx="147"
+                  cy="89"
+                  r="16"
+                  fill="none"
+                  stroke="#46634c"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M162 83L244 62H296"
+                  stroke="#49694d"
+                  stroke-width="1.4"
+                  fill="none"
+                />
+                <circle cx="147" cy="89" r="3" fill="#274734" />
+              </svg>
+              <div id="field">
+                <img
+                  id="cells"
+                  class="still"
+                  alt="胚乳组织放大示意，浅色轮廓表示细胞壁"
+                />
+              </div>
+              <div class="captions">
+                <span>生豆外观</span><span>胚乳组织 · 示意</span>
+              </div>
+            </div>
+            <label
+              >概览<input
+                id="lens"
+                type="range"
+                value="20"
+                aria-label="调整胚乳插图缩放" /><output id="magRead"></output
+            ></label>
+            <small
+              >拖动滑块，细看细胞壁围出的不规则空间。右图是组织插画，不是显微照片；倍数仅表示插图缩放。</small
+            >
+          </article>
+          <article>
+            <div class="eyebrow">FROM CELL TO CUP</div>
+            <h3>闻起来甜，糖就多吗？</h3>
+            <p>
+              生豆的胚乳组织储存着多种风味前体。烘焙时，部分糖被消耗，却会形成让人联想到焦糖、烤面包的香气。
+            </p>
+            <p>
+              喝咖啡时，香气也会从口腔后方进入鼻腔。即使没有加糖，香气仍能让人觉得甜。<b
+                >甜感不是含糖量的读数。</b
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="origin">
+        <div class="heading"></div>
+        <div id="originView"></div>
+      </section>
+      <section id="processHall">
+        <div class="heading"></div>
+        <div id="processHallView"></div>
+        <div class="notes">
+          <p>
+            <strong>日晒</strong
+            >整颗果实干燥后脱壳。干燥速度和发酵管理会改变风味，有时能尝到成熟果干般的香气。
+          </p>
+          <p>
+            <strong>水洗</strong
+            >去皮去果肉，再去除果胶，带壳干燥。干净的酸质是常见印象，但并非必然。
+          </p>
+          <p>
+            <strong>蜜处理</strong
+            >去皮后保留部分果胶一起干燥。名字来自黏稠的果胶，过程中并不需要加入蜂蜜。
+          </p>
+        </div>
+      </section>
+      <section id="ch3">
+        <div class="heading"></div>
+        <div class="tabs" id="modes"></div>
+        <div class="split wide">
+          <div>
+            <div class="slot" id="detail"></div>
+            <label
+              >组装<input
+                type="range"
+                value="0"
+                id="spread"
+                aria-label="机械拆解程度"
+              />分离</label
+            >
+          </div>
+          <article>
+            <div id="parts" class="tabs"></div>
+            <h3 id="partTitle"></h3>
+            <p id="partInfo"></p>
+            <div id="roastBar">
+              <button class="play"></button><output class="read"></output>
+            </div>
+            <small
+              >模型为教学剖视，非设备图纸。自由观察时可滚轮缩放，其他模式按住
+              Shift 滚动。手机横滑旋转，竖滑翻页。</small
+            >
+          </article>
+        </div>
+      </section>
+      <section id="ch4">
+        <div class="heading"></div>
+        <div class="split wide">
+          <div class="slot" id="thermal"></div>
+          <article>
+            <div id="knobs"></div>
+            <p id="heatInfo"></p>
+            <small
+              >橙色光点表示热风路径，关闭火力后蓝点表示送风，风量加大时，排烟与热交换同时改变。此处模拟固定时间点的变化趋势，不代表设备设定值。</small
+            >
+          </article>
+        </div>
+        <div class="notes">
+          <p>
+            <strong>传导 · 接触</strong
+            >豆子触到热滚筒时，热从金属传进豆子表面。翻动让接触位置不断变化。
+          </p>
+          <p>
+            <strong>对流 · 流动</strong
+            >热空气穿过豆层，把能量带给豆子。增大风量也可能把更多热量带走。
+          </p>
+          <p>
+            <strong>辐射 · 不必接触</strong
+            >滚筒壁等高温表面发出热辐射，豆子吸收其中一部分。三种方式同时存在。
+          </p>
+        </div>
+      </section>
+      <section id="ch5">
+        <div class="heading"></div>
+        <div class="tabs" id="stages"></div>
+        <div class="split">
+          <article>
+            <div id="specimen">
+              <img id="roasted" alt="烘焙中豆色" /><img
+                id="pore"
+                alt="烘焙豆断面"
+              />
+              <div id="steam"></div>
+            </div>
+            <small id="moist"></small
+            ><button id="magnitude">＋ 放大断面</button>
+            <h3 id="stageName"></h3>
+            <p id="stageInfo"></p>
+            <div class="slot" id="process"></div>
+          </article>
+          <article>
+            <div class="legend">
+              豆温 BT　<i>环境温度 ET</i>　<b>升温速率 RoR</b>
+            </div>
+            <svg id="graph" viewBox="0 0 500 280"></svg>
+            <div class="row">
+              <button class="play"></button
+              ><input
+                id="time"
+                type="range"
+                max="1000"
+                aria-label="烘焙时间"
+              /><output id="clock"></output>
+            </div>
+            <p class="read"></p>
+            <small
+              >示意曲线，非烘焙配方。BT 是豆层探针的读数，ET
+              是周围热空气的读数。RoR
+              表示豆温每分钟的变化量（右轴，回温前和冷却段不显示）。DTR
+              是一爆开始至出豆的时间占烘焙总时长的比例。出豆前显示的是当前比例。这里演示至二爆，也可更早出豆。</small
+            >
+          </article>
+        </div>
+      </section>
+      <section id="ch7">
+        <div class="heading"></div>
+        <p class="brewIntro">
+          烘焙机用热改变豆子，咖啡机用水把味道带出来。观察下面六件器具，先猜一猜：水从哪里来，靠什么穿过咖啡粉，最后又流向哪里？
+        </p>
+        <div id="era"></div>
+        <div id="gallery" aria-label="六种冲煮器具"></div>
+        <div class="exhibit">
+          <img id="objectPhoto" alt="" />
+          <article aria-live="polite">
+            <div class="eyebrow" id="period"></div>
+            <h3 id="objectName"></h3>
+            <p id="objectText"></p>
+            <div id="waterPath"></div>
+            <p id="objectStory"></p>
+            <small id="labelSource"></small>
+          </article>
+        </div>
+        <small
+          >按工作原理分组，并非按发明年代排序。图为 AI
+          绘制的类型示意，不是馆藏照片或具体型号复原。</small
+        >
+        <div id="catalogue"></div>
+      </section>
+      <section id="extract">
+        <div class="heading"></div>
+        <div class="benchTitle">
+          <div class="eyebrow">CUTAWAY　 /　 06–A</div>
+          <h3>一杯浓缩的两条水路</h3>
+          <p>
+            以带水箱的双锅炉意式机为例。冲煮用热水，打奶泡用蒸汽，两条管路在这里分开。点图中的部件，或拖动时间轴跟着水走。
+          </p>
+        </div>
+        <div class="brewBench">
+          <div>
+            <div id="espresso"></div>
+            <div class="waterKey">
+              ●　进水　 <i>●　热水</i>　 <b>●　咖啡液</b>　 ○　蒸汽
+            </div>
+          </div>
+          <article>
+            <div id="brewParts" class="tabs"></div>
+            <h3 id="brewName"></h3>
+            <p id="brewText"></p>
+            <div class="tabs" id="branchMode"></div>
+            <div class="row">
+              <button id="brewPlay" class="play">▶ 开始萃取</button
+              ><input
+                aria-label="意式机演示进度"
+                id="shotTime"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+              /><output id="brewClock"></output>
+            </div>
+            <div id="shotState"></div>
+          </article>
+        </div>
+        <div class="recipe">
+          <article>
+            <div class="eyebrow">BREW RATIO　 /　 06–B</div>
+            <h3>18 克粉，为什么是 36 克咖啡？</h3>
+            <p>
+              粉液比比较的是干咖啡粉和杯中咖啡液的质量，不是水箱用掉的水量。试着固定粉量，只改变停泵时机。再改变研磨粗细，观察达到同一杯重需要多久。
+            </p>
+            <div id="recipeControls"></div>
+          </article>
+          <article>
+            <div id="recipeResult"></div>
+            <p id="recipeTip"></p>
+            <small
+              >重量按比例计算。时间、压力表和流速仅为教学动画，非设备预测。1∶2
+              只是示例起点。尝到尖酸或苦涩时，先检查粉床是否均匀，再一次只改一个变量。</small
+            >
+          </article>
+        </div>
+        <div class="notes">
+          <p>
+            <strong>磨豆机不是烘焙机</strong
+            >刀盘把熟豆磨成颗粒。颗粒的大小和分布改变水流阻力。细粉过多可能堵塞局部，水也可能沿裂缝绕开粉层，形成通道。
+          </p>
+          <p>
+            <strong>胶囊和全自动有什么不同？</strong
+            >胶囊把研磨和分装留给工厂，机器负责供水和萃取。豆到杯机把研磨、定量、压粉和排渣都装进机身。两者省去的步骤不同。
+          </p>
+          <p>
+            <strong>加水与加奶</strong
+            >浓缩另加热水得到美式；加入带细腻微泡的牛奶，可以做拿铁或卡布奇诺。蒸汽棒负责给牛奶加热并引入空气，不参与粉饼萃取。
+          </p>
+        </div>
+      </section>
+      <section id="ch6">
+        <div class="heading"></div>
+        <p id="compareGuide"></p>
+        <div id="experiments" class="tabs"></div>
+        <div class="split">
+          <article id="trials"></article>
+          <article><svg id="radar" viewBox="-160 -138 320 276"></svg></article>
+        </div>
+        <div class="ending">
+          <img id="aromas" alt="柑橘、花、榛果与巧克力" />
+          <p id="conclusion"></p>
+        </div>
+        <small
+          >感官图是同批豆子的假想对照，刻度只表示相对趋势，不是实测杯测分数。照片为
+          AI 生成的教学示意，非显微观测。</small
+        >
+      </section>
+      <section id="culture">
+        <div class="heading"></div>
+        <div id="cultureView"></div>
+      </section>
+      <footer>
+        <h3>参考资料 <em>References</em></h3>
+        <div id="refs"></div>
+        <a href="#top">回到顶部 ↑</a>
+        <a
+          id="projectSource"
+          href="https://github.com/StarrySea1412/coffee-atlas"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub 源码 ↗</a
+        >
+      </footer>
+    </main>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "coffee-atlas",
+  "version": "3.1.0",
+  "private": true,
+  "description": "一颗咖啡豆的风味之旅 · An interactive coffee museum built with Three.js and SVG",
+  "license": "MIT",
+  "homepage": "https://starrysea1412.github.io/coffee-atlas/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StarrySea1412/coffee-atlas.git"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node tests/reader.cjs && node tests/exhibit.cjs && node tests/molecules.cjs && node tests/tour.cjs && node tests/plates.cjs && node tests/fruit.cjs && node tests/brew.cjs && node tests/verify.cjs && node tests/regression.cjs",
+    "test:reader": "npm run build && node tests/reader.cjs",
+    "test:links": "node tests/readerlinks.cjs && node tests/museumlinks.cjs",
+    "test:site": "node tests/site.cjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5",
+    "playwright-core": "1.52.0"
+  }
+}
