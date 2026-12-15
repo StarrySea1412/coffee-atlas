@@ -1,5 +1,5 @@
 import { exhibit } from "./exhibit.js";
-import land from "./land.js";
+import { mountOrigins } from "./origin.js";
 import collection from "./collection.json";
 import { brewSources } from "./brew.js";
 const rooms = [
@@ -26,7 +26,6 @@ const rooms = [
 ];
 const link = (text, url) =>
   `<a class="originLink" target="_blank" rel="noopener noreferrer" href="${url}">${text} ↗</a>`;
-const wcr = "https://varieties.worldcoffeeresearch.org/varieties/";
 export function initTour({ $, all, html }) {
   const lines = rooms.map(([id, n, title, en, hint], i) => {
     let sec = $(id);
@@ -78,93 +77,7 @@ export function mountMuseum({ $, html, all, photos, tabs, seq, active }) {
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12224095/",
   );
   citation("extract", ...brewSources[3]);
-  const routes = [
-    [
-      "巴拿马瑰夏",
-      "geisha-panama",
-      "从埃塞俄比亚到巴拿马",
-      "20 世纪 30 年代，人们在埃塞俄比亚采集了这支材料。它经过坦桑尼亚，再进入哥斯达黎加的种质保存机构，之后被带到巴拿马。2004 年的竞赛让许多饮用者认识了它。",
-      "一张写着“瑰夏”的标签，未必意味着所有种子都来自同一条谱系。",
-      [
-        ["埃塞俄比亚", 35, 7],
-        ["坦桑尼亚", 37, -4],
-        ["哥斯达黎加", -83.65, 9.9],
-        ["巴拿马", -82.4, 8.8],
-      ],
-    ],
-    [
-      "波旁",
-      "bourbon",
-      "一座岛，给了品种一个名字",
-      "18 世纪初，咖啡从也门被带到印度洋上的波旁岛，也就是今天的留尼汪岛。19 世纪，波旁又从岛上进入巴西。",
-      "同一海拔在不同纬度可能对应不同的温度。把海拔与纬度放在一起看，比只记住一个高度更有用。",
-      [
-        ["也门", 44, 15],
-        ["留尼汪岛", 55.5, -21.1],
-        ["巴西", -46, -22],
-      ],
-    ],
-    [
-      "SL28",
-      "sl28",
-      "从田间调查到选育站",
-      "肯尼亚的斯科特农业实验室从采集的材料中选出 SL28。追溯这支材料，可以回到坦桑尼亚北部的耐旱植株。",
-      "“SL”告诉你一段选育史，而不是一个风味等级。树龄、雨量、成熟度和处理过程仍会影响杯中表现。",
-      [
-        ["坦桑尼亚北部", 36.7, -3.4],
-        ["肯尼亚", 36.8, -1.3],
-      ],
-    ],
-  ];
-  html(
-    "originView",
-    `<div class="tabs" id="routes"></div><div class="mapLayout"><div class="mapSheet"><svg viewBox="115 66 865 350" role="img" aria-label="三种阿拉比卡咖啡的历史传播路线示意"><defs><pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M0 45V0H45" stroke="#d2c5ac" stroke-width=".8" fill="none"/></pattern></defs><rect width="1080" height="540" fill="url(#grid)"/><path d="${land}" fill="#b7b996" fill-rule="evenodd" stroke="#738466" stroke-width=".7"/><rect y="199.5" width="1080" height="141" fill="#ba7927" opacity=".1"/><path d="M0 270H1080" stroke="#835535" stroke-dasharray="5 5"/><text x="132" y="263" font-size="15">0°　赤道</text><g id="routeLine"></g></svg><div id="stops"></div><small>地理位置取近似点，连线仅表传播顺序。底图：Natural Earth。</small></div><article id="routeText" aria-live="polite"></article></div><div class="altitude"><label>农场纬度 <input type="range" id="latitude" value="3" min="0" max="23" step="1"><output id="lat"></output></label><p id="altRead"></p></div>`,
-  );
-  tabs(
-    "routes",
-    routes.map((r) => r[0]),
-    (i) => {
-      let [n, url, title, text, note, points] = routes[i],
-        xy = points.map(([, x, y]) => [(x + 180) * 3, (90 - y) * 3]);
-      html(
-        "routeLine",
-        xy
-          .map(([x, y], j) => {
-            let a = xy[j - 1];
-            return j
-              ? `<path d="M${a} Q${(a[0] + x) / 2 + 12} ${Math.min(y, a[1]) - Math.min(130, Math.abs(x - a[0]) * 0.3 + 12)} ${x} ${y}" stroke="#9a4328" stroke-width="3" fill="none" stroke-dasharray="8 5"/>`
-              : "";
-          })
-          .join("") +
-          xy
-            .map(([x, y], j) => {
-              let dx = j === 0 ? 24 : -26,
-                dy = j % 2 === 0 ? -24 : 26;
-              return `<g transform="translate(${x} ${y})"><path d="M0 0L${dx} ${dy}" stroke="#442e1c"/><circle r="4" fill="#9a4328" stroke="white"/><circle cx="${dx}" cy="${dy}" r="13" fill="#214c40"/><text x="${dx}" y="${dy + 6}" fill="white" font-size="17" text-anchor="middle">${j + 1}</text></g>`;
-            })
-            .join(""),
-      );
-      html(
-        "stops",
-        points
-          .map(([name], j) => `<span><b>${j + 1}</b>${name}</span>`)
-          .join(""),
-      );
-      html(
-        "routeText",
-        `<div class="eyebrow">TRACE　 /　 0${i + 1}</div><h3>${title}</h3><p>${text}</p><p>${note}</p>${link("WCR · " + n, wcr + url)}`,
-      );
-    },
-  );
-  $("latitude").oninput = () => {
-    let n = +$("latitude").value;
-    html("lat", n + "°");
-    html(
-      "altRead",
-      `只看波旁：距赤道 ${n}° 时，WCR 目录中“高海拔”一档的参考线为 <b>高于 ${n <= 5 ? "1,600" : n <= 15 ? "1,300" : "1,000"} 米</b>。这不是品质分数，也不是种植下限。 ${link("查看分档", wcr + "bourbon")}`,
-    );
-  };
-  $("latitude").oninput();
+  mountOrigins({ $, html, all, tabs, link });
   // Harvest and the finished seed are common to all three paths. In between,
   // show the actual material retained or removed for each processing method.
   const methods = ["日晒", "水洗", "蜜处理"];

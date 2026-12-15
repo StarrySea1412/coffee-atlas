@@ -108,6 +108,25 @@ const rooms = [
       await home.waitForFunction(() => scrollY === 0);
       await home.close();
       console.log(tag, "home, 3D model, menus, eight rooms and return passed");
+      const origin = await open("#origin");
+      const ruler = origin.locator("#latitudeLine");
+      const oldTop = (await ruler.boundingBox()).y;
+      await origin.locator("#latitude").press("End");
+      assert.equal(await origin.locator("#lat").innerText(), "北纬 23°");
+      assert((await ruler.boundingBox()).y < oldTop - 20);
+      assert.equal(await origin.locator("#altRead b").innerText(), "1,000");
+      await snap(origin, "origin");
+      await click(origin, "#routes button:last-child");
+      assert.equal(await origin.locator("#altRead b").innerText(), "700");
+      assert.equal(await origin.locator("#latitude").inputValue(), "23");
+      await click(origin, "#mapPins button:last-child");
+      assert.equal(await origin.locator("#lat").innerText(), "南纬 1.3°");
+      assert.equal(await origin.locator("#routeText h3").innerText(), "肯尼亚");
+      await origin.close();
+      console.log(
+        tag,
+        "direct #origin, map, altitude and variety comparison passed",
+      );
       const machines = await open("#ch7");
       await snap(machines, "machines");
       for (let i = 1; i <= 6; i++) {

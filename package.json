@@ -11,7 +11,8 @@
   },
   "scripts": {
     "build": "node build.cjs",
-    "test": "npm run build && node tests/reader.cjs && node tests/exhibit.cjs && node tests/molecules.cjs && node tests/tour.cjs && node tests/plates.cjs && node tests/fruit.cjs && node tests/brew.cjs && node tests/verify.cjs && node tests/regression.cjs",
+    "test": "npm run build && node tests/reader.cjs && node tests/exhibit.cjs && node tests/molecules.cjs && node tests/tour.cjs && node tests/origin.cjs && node tests/plates.cjs && node tests/fruit.cjs && node tests/brew.cjs && node tests/verify.cjs && node tests/regression.cjs",
+    "test:origin": "npm run build && node tests/origin.cjs",
     "test:reader": "npm run build && node tests/reader.cjs",
     "test:links": "node tests/readerlinks.cjs && node tests/museumlinks.cjs",
     "test:site": "node tests/site.cjs"

@@ -1264,8 +1264,6 @@ nav {
 .lineup,
 .tracks,
 #dates,
-.mapLayout,
-.altitude,
 #catalogue {
   display: grid;
   align-items: center;
@@ -1326,37 +1324,613 @@ summary {
   color: var(--green);
   font-weight: 700;
 }
+/* Origin gallery. Historical stops stay put; the orange ruler travels. */
+#origin .heading {
+  margin-bottom: 25px;
+}
+.originPicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+#routes {
+  margin: 0;
+}
+.originPicker > span {
+  font-size: 13px;
+  color: #655b4d;
+}
 .mapLayout {
-  grid-template-columns: 62% 34%;
-  gap: 4%;
+  display: grid;
+  grid-template-columns: minmax(0, 60%) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 4%;
+  align-items: center;
 }
 .mapSheet {
-  background: #e8e6d5;
-  padding: 18px 18px 12px;
+  grid-row: 1 / 3;
+  min-width: 0;
+  align-self: start;
 }
-.mapSheet svg {
+.originPlot {
+  background: #e9e7da;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  border-block: 1px solid #d8d0ba;
+}
+#originPlane {
   width: 100%;
-  display: block;
-  fill: #745931;
+  position: relative;
+  aspect-ratio: 860/350;
 }
-.mapSheet small {
-  font-size: 11px;
+#originPlane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.routeArcs {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.8;
+  stroke-dasharray: 7 5;
+}
+.originDot {
+  fill: var(--green);
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.originDot.chosen {
+  fill: #ad411a;
+  r: 6px;
+  stroke-width: 2;
+}
+.equatorLabel,
+#latHandle {
+  position: absolute;
+  white-space: nowrap;
+  font:
+    12px/1.7 "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0.2px;
+}
+.equatorLabel {
+  top: calc(50% + 4px);
+  left: 9px;
+  background: #f7f4eaef;
+  color: #63543b;
+  padding: 0 7px;
+  pointer-events: none;
+}
+#originPlane.south .equatorLabel {
+  transform: translateY(calc(-100% - 8px));
+}
+#latitudeLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34px;
+  transform: translateY(-50%);
+  cursor: ns-resize;
+  touch-action: none;
+}
+#latitudeLine::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  border-top: 2px solid #bc541e;
+  box-shadow: 0 1px 0 #fff9;
+}
+#latHandle {
+  top: 50%;
+  transform: translateY(-50%);
+  right: 9px;
+  color: #fff;
+  background: #9f4015;
+  padding: 2px 9px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#latHandle::before {
+  content: "↕";
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  margin-right: 6px;
+}
+#latitudeLine:hover #latHandle,
+#latitudeLine:active #latHandle {
+  background: #753413;
+}
+#mapPins button {
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  touch-action: manipulation;
+  border-radius: 50%;
+}
+#mapPins b,
+#stops b {
+  background: var(--green);
+  color: white;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#mapPins b {
+  width: 27px;
+  height: 27px;
+  font: 16px Georgia;
+  border: 1px solid #fffee6;
+  box-shadow: 0 1px 3px #53301942;
+}
+#mapPins button[aria-pressed="true"] b {
+  box-shadow:
+    0 0 0 3px #f7f4ea,
+    0 0 0 4px #a3441e;
+}
+#mapPins [aria-pressed="true"] b,
+#stops [aria-pressed="true"] b {
+  background: #a3441e;
 }
 #stops {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px 16px;
-  margin: 10px 0;
-  font-size: 13px;
+  gap: 0 20px;
+  margin: 6px 0 10px;
+}
+#stops button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  color: var(--green);
+  font-size: 14px;
+  touch-action: manipulation;
+}
+#stops button[aria-pressed="true"] {
+  color: #913b17;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 #stops b {
-  color: white;
-  background: var(--green);
-  border-radius: 50%;
-  padding: 2px 6px;
-  margin-right: 6px;
+  width: 20px;
+  height: 20px;
+  font: 13px Georgia;
 }
-.altitude,
+.latControl {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.latControl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.latInfo {
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#latDistance {
+  margin-left: auto;
+  font-size: 13px;
+  color: #655b4d;
+}
+.latControl label {
+  margin: 0;
+  font-weight: 600;
+}
+#lat {
+  font-size: 15px;
+  color: #923918;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+#latitude {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 34px;
+  --track: linear-gradient(
+    90deg,
+    #d0c8b6 min(50%, var(--latitude)),
+    #a3441e 0 max(50%, var(--latitude)),
+    #d0c8b6 0
+  );
+  appearance: none;
+  border: 0;
+  background: transparent;
+  accent-color: #a3441e;
+  touch-action: pan-y pinch-zoom;
+}
+#latitude::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 5px;
+  background: var(--track);
+}
+#latitude::-moz-range-track {
+  height: 6px;
+  border-radius: 5px;
+  background: var(--track);
+}
+#latitude::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  margin-top: -6px;
+  background: #a3441e;
+  box-shadow: 0 0 0 1px #a3441e;
+}
+#latitude::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: #a3441e;
+  box-shadow: 0 0 0 1px #a3441e;
+}
+#latitude:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+.latEnds {
+  color: #766753;
+  font-size: 12px;
+  position: relative;
+}
+.latEnds span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#routeText {
+  align-self: start;
+  padding: 0 0 18px;
+}
+#routeText p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+#routeText .eyebrow {
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+#routeText h3 {
+  font-size: clamp(22px, 1.8vw, 30px);
+  line-height: 1.4;
+}
+.altitude {
+  align-self: start;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+#altRead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+#altRead div:last-child {
+  font-size: 14px;
+  color: #934220;
+  font-weight: 400;
+  white-space: nowrap;
+}
+#altRead span {
+  display: none;
+}
+#altRead b {
+  font:
+    italic 30px/1.3 Georgia,
+    serif;
+  color: #983f16;
+}
+.bandTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #766955;
+  font-size: 12px;
+}
+#altBands button {
+  display: grid;
+  grid-template-columns: 70px 1fr 105px;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  touch-action: manipulation;
+}
+#altBands button span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#altBands i {
+  height: 7px;
+  background: #dedccc;
+  display: block;
+  border-radius: 4px;
+}
+#altBands i::after {
+  display: block;
+  border-radius: 4px;
+  content: "";
+  background: #8d9e86;
+  width: var(--amount);
+  height: 100%;
+}
+#altBands [aria-pressed="true"] i::after {
+  background: #b35424;
+}
+#originView button {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  #mapPins button:hover b,
+  #stops button:hover b {
+    background: #884322;
+  }
+  #stops button:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  #altBands button:hover:not([aria-pressed="true"]) i::after {
+    background: #466958;
+  }
+}
+#altBands [aria-pressed="true"] {
+  color: #923918;
+  font-weight: 700;
+}
+#latGuide {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 8px 0 7px;
+  color: #655b4d;
+}
+#altSource a {
+  font-size: 13px;
+}
+.originCredit {
+  font-family: inherit;
+  font-size: 12px;
+  margin-top: 16px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+@media (max-width: 1150px) {
+  .mapLayout {
+    grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+    column-gap: 3.5%;
+  }
+
+  #stops {
+    gap: 0 12px;
+  }
+  #stops button {
+    font-size: 13px;
+  }
+  #routeText {
+    padding-bottom: 12px;
+  }
+  #routeText p {
+    font-size: 14px;
+  }
+  .altitude {
+    padding-top: 10px;
+  }
+  #altRead {
+    margin-bottom: 6px;
+  }
+  #altBands button {
+    min-height: 33px;
+  }
+}
+@media (max-width: 820px) {
+  #origin .heading {
+    margin-bottom: 19px;
+  }
+  .originPicker {
+    margin-bottom: 12px;
+    gap: 9px 16px;
+  }
+  .originPicker > span {
+    font-size: 12px;
+  }
+  .mapLayout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .mapSheet {
+    align-self: stretch;
+  }
+  #routeText {
+    align-self: stretch;
+    padding: 17px 0 14px;
+  }
+  #routeText h3 {
+    font-size: 20px;
+  }
+  .altitude {
+    display: contents;
+  }
+  .altChart {
+    order: 3;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  #routeText {
+    order: 2;
+  }
+  #altRead {
+    order: 1;
+    margin: 9px 0 0;
+    padding: 7px 0;
+    border-block: 1px solid var(--line);
+  }
+  #altRead span {
+    display: inline;
+    margin-right: 4px;
+    font-size: 12px;
+  }
+  #latDistance {
+    font-size: 12px;
+  }
+  #altBands button {
+    min-height: 40px;
+  }
+  #mapPins b {
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
+  }
+  #stops button {
+    min-height: 40px;
+    gap: 4px;
+  }
+  #stops {
+    margin: 4px 0;
+  }
+  .latControl {
+    padding-top: 10px;
+  }
+  #latitude {
+    height: 36px;
+  }
+  .originCredit {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 540px) {
+  #originPlane {
+    width: 128%;
+    margin-left: -14%;
+  }
+  .equatorLabel {
+    left: calc(10.9375% + 5px);
+    font-size: 10px;
+    padding-inline: 4px;
+  }
+  #latHandle {
+    right: calc(10.9375% + 5px);
+    font-size: 11px;
+    padding: 1px 5px;
+  }
+  #latHandle::before {
+    margin-right: 3px;
+  }
+  #mapPins button {
+    width: 36px;
+    height: 36px;
+  }
+  .latInfo {
+    gap: 7px;
+  }
+  .latControl label,
+  #lat {
+    font-size: 13px;
+  }
+  #latDistance {
+    font-size: 11px;
+  }
+  #stops {
+    column-gap: 10px;
+    justify-content: space-between;
+  }
+  #stops button {
+    font-size: 12px;
+  }
+  #stops b {
+    width: 17px;
+    height: 17px;
+    font-size: 12px;
+  }
+  #latGuide {
+    font-size: 12px;
+  }
+  #altRead {
+    font-size: 13px;
+  }
+  #altRead b {
+    font-size: 25px;
+  }
+  .latEnds {
+    font-size: 11px;
+  }
+  #altBands button {
+    grid-template-columns: 68px 1fr 90px;
+    gap: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .latInfo {
+    gap: 4px;
+  }
+  #latHandle {
+    font-size: 0;
+    line-height: 24px;
+    height: 24px;
+    width: 27px;
+    text-align: center;
+  }
+  #latHandle::before {
+    margin-right: 0;
+  }
+  #altRead span {
+    display: none;
+  }
+  .latControl label,
+  #lat {
+    font-size: 12px;
+  }
+  #stops {
+    column-gap: 7px;
+  }
+  #stops button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  #stops b {
+    width: 15px;
+    height: 15px;
+    font-size: 11px;
+  }
+  #routes button {
+    padding-inline: 10px;
+  }
+  #altRead {
+    font-size: 12px;
+  }
+  #altRead b {
+    font-size: 22px;
+  }
+  #altRead div:last-child {
+    font-size: 12px;
+  }
+}
 #catalogue {
   border-top: 1px solid var(--line);
   margin-top: 32px;
@@ -1460,16 +2034,11 @@ button:disabled {
   .lineup b {
     font-size: 19px;
   }
-  .mapLayout {
-    grid-template-columns: 54% 42%;
-  }
 }
 @media (max-width: 820px) {
   nav.open {
     grid-template-columns: repeat(4, 1fr);
   }
-  .mapLayout,
-  .altitude,
   #catalogue {
     display: block;
   }
@@ -1494,15 +2063,6 @@ button:disabled {
   }
   .annex .number {
     font-size: 19px;
-  }
-  #routeText {
-    margin: 22px 0;
-  }
-  .mapSheet {
-    padding: 7px;
-  }
-  #stops {
-    font-size: 11px;
   }
   .tracks article {
     font-size: 13px;

@@ -61,9 +61,24 @@ const { chromium } = require("playwright-core"),
           await click("#species summary");
         }
         if (i === 2) {
-          for (let k of [2, 3, 1])
-            await click(`#routes button:nth-child(${k})`);
+          const before = await l("#latitudeLine").boundingBox();
           await set("#latitude", 17);
+          assert((await l("#latitudeLine").boundingBox()).y < before.y);
+          for (const [k, threshold] of [
+            [2, "1,000"],
+            [3, "700"],
+            [1, "1,000"],
+          ]) {
+            const selector = `#routes button:nth-child(${k})`;
+            await click(selector);
+            assert.equal(await l("#latitude").inputValue(), "17");
+            assert.equal(await l("#altRead b").innerText(), threshold);
+            assert(
+              (await l("#altSource a").innerText()).includes(
+                await l(selector).innerText(),
+              ),
+            );
+          }
           await snap("origin");
         }
         if (i === 3) {

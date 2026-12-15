@@ -13,7 +13,7 @@
 | 展馆 | 动手试试 |
 | --- | --- |
 | [01 植物](https://starrysea1412.github.io/coffee-atlas/#ch1) | 剥开咖啡果，转动蔗糖、氨基酸等代表分子的球棍模型。 |
-| [02 产地](https://starrysea1412.github.io/coffee-atlas/#origin) | 在地图上跟随三个咖啡品种的迁徙路线。 |
+| [02 产地](https://starrysea1412.github.io/coffee-atlas/#origin) | 点选迁徙站点，沿地图拖动纬线，再切换品种比较同一纬度下的海拔分档。 |
 | [03 处理](https://starrysea1412.github.io/coffee-atlas/#processHall) | 逐步对比日晒、水洗与蜜处理。 |
 | [04 烘焙](https://starrysea1412.github.io/coffee-atlas/#ch3) | 拖动拆解滑块，调节火力、风门和转速，暂停观察一爆。 |
 | [05 机械](https://starrysea1412.github.io/coffee-atlas/#ch7) | 比较滴滤壶、摩卡壶、蒸汽机、杠杆机、泵压机和全自动机。 |
@@ -42,15 +42,16 @@ npm run build
 | --- | --- |
 | `src/index.html`、`src/style.css` | 页面结构、排版和移动布局 |
 | `src/app.js`、`src/machine.js` | 交互状态、教学曲线、Three.js 烘焙机与热流 |
-| `src/museum.js`、`src/molecule.js` | 展馆导航、地图、处理工序与可旋转分子 |
+| `src/museum.js`、`src/origin.js`、`src/molecule.js` | 展馆导航、地图、处理工序与可旋转分子 |
 | `src/brew.js` | 器具目录、SVG 意式机剖面与萃取示意 |
 | `src/exhibit.js`、`src/reader.js` | 版画和器物展签、缩略定位、鼠标与触屏查看器 |
 | `tests/` | Chrome 浏览器交互测试和外部链接检查 |
 
 ## 浏览器测试
 
-`npm test` 会重新构建页面，依次运行九组浏览器测试。测试使用本地 Chrome 或 Chromium，可用环境变量 `CHROME` 指定可执行文件。测试中的手机尺寸与手势由 Chromium 模拟。
+`npm test` 会重新构建页面，依次运行十组浏览器测试。测试使用本地 Chrome 或 Chromium，可用环境变量 `CHROME` 指定可执行文件。测试中的手机尺寸与手势由 Chromium 模拟。
 
+- `npm run test:origin` 在四种视口下拖动滑块和地图纬线，检查三个品种、九个地点及海拔分档。`node tests/origin.cjs https://starrysea1412.github.io/coffee-atlas/` 可对公开版运行同一组检查。
 - `npm run test:reader` 单独检查藏品查看器及取景框位置。
 - `npm run test:links` 联网检查馆藏和参考资料，输出各站响应。部分站点可能要求浏览器验证。
 - `npm run test:site` 从公开网址检查首页、深链接、八馆导航和交互。也可用 `node tests/site.cjs https://example.org/coffee-atlas/` 指向自己的部署。

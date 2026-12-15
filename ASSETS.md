@@ -27,6 +27,7 @@
 ## 数据与进一步阅读
 
 - `src/land.js` 使用 [Natural Earth 陆地轮廓](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) 的简化投影，公共领域。迁徙路线为示意。
+- 产地馆的迁徙史和海拔参考值取自 World Coffee Research 的 [巴拿马瑰夏](https://varieties.worldcoffeeresearch.org/varieties/geisha-panama)、[波旁](https://varieties.worldcoffeeresearch.org/varieties/bourbon) 和 [SL28](https://varieties.worldcoffeeresearch.org/varieties/sl28) 档案，参见各页面的 Optimal Altitude 和 History。演示范围为南北纬 23° 之间，精度为 0.1°。目录在 5° 处的两段标注相接，演示把 5° 计入靠近赤道的一档，15° 计入中间一档。南北半球按距赤道的纬度分档。距离按每纬度约 111 公里估算，站点表示地区的近似位置。
 - `src/molecules.json` 收录 [PubChem](https://pubchem.ncbi.nlm.nih.gov/) 的 8 个计算构象，CID 为 5988、5950、311、1794427、5280450、2519、962、5570。使用 PUG REST 的 `record_type=3d` 响应，取第一个构象并将原子索引改为从 0 开始。模型展示一个代表分子的构型，不表示在生豆中的含量或分布。
 - [采收与处理](https://pmc.ncbi.nlm.nih.gov/articles/PMC9376573/)、[烘焙香气](https://pmc.ncbi.nlm.nih.gov/articles/PMC12224095/)、[同豆色下的发展时间与杯测](https://doi.org/10.3390/beverages6040070) 为科学阅读资料。风味图使用示意数据。
 - 咖啡机沿革和萃取展签参考 [MUMAC](https://www.mumac.it/en/rooms)、[MoMA](https://www.moma.org/collection/works/118645)、[Smithsonian](https://americanhistory.si.edu/collections/object/nmah_323628) 和 [La Marzocco](https://www.lamarzocco.com/sg/en/using-espresso-brew-ratios/)。
